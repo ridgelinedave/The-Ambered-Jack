@@ -37,3 +37,7 @@ test-results/
 Thumbs.db
 desktop.ini
 *.log
+
+# --- standard ignores (added 2026-07-24) ---
+dist/
+build/
