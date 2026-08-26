@@ -80,7 +80,18 @@ no console errors, **no horizontal scroll at 375px or 320px** (`scrollWidth == c
 right edges aligned at 271px. Stylesheet integrity checked (338/338 braces, `END OF STYLESHEET` sentinel intact).
 Browser-pane screenshots were unavailable this session (pane not displayed), so verification was DOM/computed-style
 based rather than visual. Playwright suite NOT run — `node_modules` still not installed in this checkout.
-**NOT pushed — awaiting David's go-ahead** (push to `main` publishes live).
+**PUSHED LIVE 2026-08-26** (commit `835a803`). Pre-push placeholder gate passed.
+**Caught on live verification — stale-CSS bug, fixed in a second push (`9c8bef6`):** the specials HTML went live
+but `.sp-rotating` computed to the **body default (400 weight, ink #322a22)** in a real browser — dark text on the
+dark board, barely visible. Origin and Cloudflare edge were both serving the correct CSS; the problem was
+**browser-level caching**: `css/style.css` is served `Cache-Control: public, max-age=14400`, so any returning
+visitor got the new HTML against a stylesheet up to **4 hours old**. Fix: **versioned the stylesheet href to
+`css/style.css?v=20260826` on all 7 pages**, with a comment at each `<link>` saying to bump it.
+**→ STANDING RULE FOR THIS SITE: bump `?v=` on every `style.css` edit, or the CSS half of the change silently
+doesn't reach returning visitors.** This latent bug affected every prior CSS-touching push too — those changes
+just happened not to break visibly. Re-verified live at 375px after the second push: `.sp-rotating` = Playfair
+500 / stone rgb(185,169,143) vs a real dish's 700 / white, stylesheet resolves to the `?v=` URL, 5 correct
+day-rows, no horizontal scroll.
 **Open item unchanged:** GA4 is still the `G-XXXXXXXXXX` placeholder site-wide — the site remains launched-but-unmeasured.
 
 **Test harness + mobile-nav bug fix (2026-06-24):**
